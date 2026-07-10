@@ -1,63 +1,59 @@
-#########################################
-# GPU-Unterstützung
-#########################################
-prüfe die CUDA Fähigkeit der Grafikkarte
-terminal -> nvidia-smi 
+# Python Local Transcription Pipeline
 
+Lokale Audio-Transkription mit GPU-Unterstützung (Whisper), Web-Interface (Streamlit) und optionaler LLM-Integration (Ollama).
 
-#########################################
-#1 Installation von python & Umgebung ###
-#########################################
-installiere python 3.12 für Kompatibilität
-https://www.python.org/downloads/release/python-3120/
+## 🎯 Features
 
-in VScode oder pycharm: 
-py -3.12 -m venv .venv
-.venv\Scripts\activate
+- 🎙️ Audio-Transkription mit OpenAI Whisper
+- ⚡ GPU-Beschleunigung (CUDA/PyTorch)
+- 🌐 Streamlit Web-Interface
+- 📦 Batch-Verarbeitung
+- 🤖 Ollama LLM-Integration (optional)
 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass # falls die venv nicht schon automatisch aktiviert ist
-.venv\Scripts\Activate.ps1
+## 🚀 Quick Start
 
+**Anforderungen:** Windows 10/11, Python 3.12, NVIDIA GPU (optional)
 
-# installiere die notwendigen Libaries mit CUDA Unterstüzung
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+### Automatische Installation
 
-#check, python!
-print(torch.__version__)  # Versionsanzeige
-print(torch.cuda.is_available())  # Überprüfung der GPU-Unterstützung
-# oder in PowerShell 
-python -c "import torch; print(torch.__version__)"
+```powershell
+.\setup_pipeline_v2.ps1
+```
 
+Dies installiert alle Abhängigkeiten automatisch. Siehe [setup_pipeline_v2.ps1](setup_pipeline_v2.ps1) für detaillierte Schritte.
 
-# installiere die notwendigen python libs 
-pip install pandas, streamlit, openai-whisper
+### Anwendung
 
-#versionen (PS)
-python -c "import torch, whisper, sys; print(sys.version); print(torch.__version__); print(torch.version.cuda); print(getattr(whisper, '__version__', 'n/a'))"
+- **Web-Interface:** `.\main_app_v3.3.bat`
+- **Batch-Verarbeitung:** `.\main_batch_v3.3.bat`
+- **Manuell:** `streamlit run app_v3.3.py`
 
-#########################################
-# Olama
-#########################################
-winget install Ollama.Ollama
-Test-Path "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
-ollama --version
+## 📁 Struktur
 
-# temporär
-& "C:\Users\[USER]\AppData\Local\Programs\Ollama\ollama.exe" --version
-$env:PATH += ";C:\Users\[USER]\AppData\Local\Programs\Ollama"
-ollama --version
+```
+├── setup_pipeline_v2.ps1    # ⬅️ Schritt-für-Schritt Installation
+├── app_v3.3.py              # Streamlit Web-Interface
+├── batch_v3.3.py            # Batch-Verarbeitung
+├── requirements.txt         # Python-Abhängigkeiten
+└── ffmpeg/                  # FFmpeg-Binärdatei
+```
 
+## ⚙️ Konfiguration
 
-ollama pull llama3.1:8b
-ollama pull qwen2.5:7b
+Siehe [setup_pipeline_v2.ps1](setup_pipeline_v2.ps1) für:
+- Python 3.12 Installation
+- Virtuelle Umgebung
+- PyTorch mit CUDA
+- Ollama Setup
+- Troubleshooting
 
+## 📊 Abhängigkeiten
 
-ollama run [modell]
-
-
-
-
-
+- PyTorch (CUDA 12.6)
+- OpenAI Whisper
+- Streamlit
+- Pandas
+- Ollama (optional)
 
 
 
