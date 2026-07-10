@@ -55,8 +55,3 @@ Siehe [setup_pipeline_v2.ps1](setup_pipeline_v2.ps1) für:
 - Pandas
 - Ollama (optional)
 
-
-
-
-
-alterlaptop, CPU, HyLeak: small 4 | 810.59 s || llama3.1:8b 
