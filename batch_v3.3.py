@@ -10,7 +10,7 @@ import requests
 import torch
 import whisper
 
-# v3.3 mit alternativen Zusammenfassunfsanweisungen
+# v3.3 mit alternativen Zusammenfassungsanweisungen
 
 # =========================================================
 # KONFIGURATION
@@ -25,23 +25,24 @@ whisper_mdl = "medium"        # "small", "medium", "large"
 sprache = "de"
 rechenmodus = "auto"          # "auto", "cpu", "cuda"
 
-LLM_mdl = "llama3.1:8b"
+LLM_mdl = "phi4-mini:latest"
 OLLAMA_BASE_URL = "http://localhost:11434"
 
 # Optional: eigene Anweisungen fuer die LLM-Zusammenfassung.
 # Erlaubt sind None, ein Textblock, eine Liste von Vorgaben oder ein Dict.
-# # Beispiel:
-#SUMMARY_INSTRUCTIONS = {
-#     "Ziel": "ca. 250 Woerter",
-#     "Stil": "knapp, sachlich, mit Fokus auf Entscheidungen",
-#     "Struktur": "fasse die Schwerpunkte und THemen der verschiedenen Teilnehmer zusammen",
-#}
+# SUMMARY_INSTRUCTIONS: str | list[str] | tuple[str, ...] | dict[str, str] | None = None
 
+# Beispiel:
 SUMMARY_INSTRUCTIONS = {
-"fass die Konversation zusammen, Fokussiere dich dabei auf die Schritte, die zur Installation der Software notwendig sind, und notiere sie chronologisch"
+     "Ziel": "ca. 250 Woerter",
+     "Stil": "knapp, sachlich, mit Fokus auf Entscheidungen",
+     "Struktur": "fasse die Schwerpunkte und THemen der verschiedenen Teilnehmer zusammen",
 }
 
-# SUMMARY_INSTRUCTIONS: str | list[str] | tuple[str, ...] | dict[str, str] | None = None
+'''SUMMARY_INSTRUCTIONS = {
+"fass die Konversation zusammen, Fokussiere dich dabei auf die Schritte, die zur Installation der Software notwendig sind, und notiere sie chronologisch"
+}'''
+
 
 AUDIO_VIDEO_EXTENSIONS = {
     ".mp3", ".wav", ".m4a", ".mpga", ".mpeg",

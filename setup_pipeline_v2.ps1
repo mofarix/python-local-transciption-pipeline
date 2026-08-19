@@ -112,12 +112,12 @@ if (Test-Path $ollamaPath) {
         Write-Warning "Ollama liegt nicht im aktuellen PATH. Direkter Pfad funktioniert aber."
     }
 
-    Write-Host "`nLade Modell llama3.1:8b..."
+    Write-Host "`nLade Modell phi4-mini..."
     try {
-        ollama pull llama3.1:8b
+        ollama pull phi4-mini
     }
     catch {
-        Write-Warning "Modell konnte nicht automatisch geladen werden. Manuell ausfuehren: ollama pull llama3.1:8b"
+        Write-Warning "Modell konnte nicht automatisch geladen werden. Manuell ausfuehren: ollama pull phi4-mini"
     }
 }
 else {
@@ -130,5 +130,5 @@ Write-Host "Zum Starten der Umgebung später:" -ForegroundColor Green
 Write-Host "  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass"
 Write-Host "  .\.venv\Scripts\Activate.ps1"
 Write-Host "Ollama-Modell starten mit:" -ForegroundColor Green
-Write-Host "  ollama run llama3.1:8b"
+Write-Host "  ollama run phi4-mini"
 Write-Host "=========================================" -ForegroundColor Green

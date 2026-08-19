@@ -14,13 +14,18 @@ Lokale Audio-Transkription mit GPU-Unterstützung (Whisper), Web-Interface (Stre
 
 **Anforderungen:** Windows 10/11, Python 3.12, NVIDIA GPU (optional)
 
+> **Wichtig:** FFmpeg wird nicht automatisch installiert. FFmpeg muss manuell
+> heruntergeladen und die Datei `ffmpeg.exe` im Ordner `ffmpeg/bin/` abgelegt
+> werden. Der erwartete Pfad lautet `ffmpeg/bin/ffmpeg.exe`.
+
 ### Automatische Installation
 
 ```powershell
 .\setup_pipeline_v2.ps1
 ```
 
-Dies installiert alle Abhängigkeiten automatisch. Siehe [setup_pipeline_v2.ps1](setup_pipeline_v2.ps1) für detaillierte Schritte.
+Dies installiert die Python-Abhängigkeiten automatisch. FFmpeg muss wie oben
+beschrieben separat eingerichtet werden. Siehe [setup_pipeline_v2.ps1](setup_pipeline_v2.ps1) für detaillierte Schritte.
 
 ### Anwendung
 

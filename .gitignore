@@ -2,6 +2,10 @@
 __pycache__/
 *.py[codz]
 *$py.class
+10_inputs/
+20_transcripts/
+30_summary/
+ffmpeg/
 
 # C extensions
 *.so
